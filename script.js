@@ -17,7 +17,7 @@
       date: 'January 2026 – June 2026 · Patent App. No. 202641048568',
       title: 'Smart Energy Metering System Using IoT',
       role: 'Role: Lead Developer & Circuit Designer',
-      image: './public/images/project-smart-energy-meter.jpg',
+      image: './public/images/project-smart-energy-meter.webp',
       alt: 'Smart Energy Metering System Using IoT hardware render',
       summary:
         'Designed and developed an IoT-enabled smart energy metering system for real-time electricity monitoring, automated billing, and intelligent household energy management.',
@@ -38,7 +38,7 @@
       date: 'June 2024 – August 2024',
       title: 'IoT-Based Smart Tobacco Curing Chamber',
       role: 'Role: Lead Developer & Circuit Designer',
-      image: './public/images/project-tobacco-chamber.jpg',
+      image: './public/images/project-tobacco-chamber.webp',
       alt: 'IoT-Based Smart Tobacco Curing Chamber hardware render',
       summary:
         'Engineered an intelligent tobacco curing chamber with environmental monitoring, automated temperature regulation, hardware integration, and cloud-based remote monitoring.',
@@ -59,7 +59,7 @@
       date: 'ABTechVille LLP',
       title: 'Terrace Garden – Sensor Data to Webpage',
       role: 'Role: IoT & Embedded Systems Developer · ABTechVille LLP',
-      image: './public/images/project-terrace-garden.jpg',
+      image: './public/images/project-terrace-garden.webp',
       alt: 'Terrace Garden – Sensor Data to Webpage live screenshot',
       liveUrl: 'https://terrace-garden-smoky.vercel.app/',
       liveLabel: 'Live Demo ↗',
@@ -757,26 +757,7 @@
             data.message || 'Message sent! A confirmation thank-you email has been sent to your inbox.';
           form.reset();
           formLoadedAt = Date.now();
-
-          let remaining = 5;
-          setStatus(`${baseMessage} Refreshing in ${remaining}s...`, 'success');
-          if (submitBtn) {
-            submitBtn.disabled = true;
-            submitBtn.textContent = `Refreshing (${remaining}s)...`;
-          }
-
-          const countdownId = setInterval(() => {
-            remaining -= 1;
-            if (remaining <= 0) {
-              clearInterval(countdownId);
-              window.location.reload();
-              return;
-            }
-            setStatus(`${baseMessage} Refreshing in ${remaining}s...`, 'success');
-            if (submitBtn) {
-              submitBtn.textContent = `Refreshing (${remaining}s)...`;
-            }
-          }, 1000);
+          setStatus(baseMessage, 'success');
         } else if (res.status === 404 || res.status === 405) {
           setStatus(
             `Email service is temporarily unavailable on this page. Please email ${EMAIL} directly.`,
@@ -795,12 +776,10 @@
           'error'
         );
       } finally {
-        if (!statusEl.textContent.includes('Refreshing in ')) {
-          isSubmitting = false;
-          if (submitBtn) {
-            submitBtn.disabled = false;
-            submitBtn.textContent = defaultBtnLabel;
-          }
+        isSubmitting = false;
+        if (submitBtn) {
+          submitBtn.disabled = false;
+          submitBtn.textContent = defaultBtnLabel;
         }
       }
     });

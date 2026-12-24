@@ -37,6 +37,10 @@ const MIME_TYPES = {
 const ALLOWED_ROOT_FILES = new Set(['index.html', 'styles.css', 'script.js', 'robots.txt', 'sitemap.xml']);
 const ALLOWED_PREFIXES = ['public/'];
 
+function urlHasVersion(rawUrl) {
+  return typeof rawUrl === 'string' && /[?&]v=[^&]+/.test(rawUrl);
+}
+
 function sendJson(res, status, data) {
   const payload = JSON.stringify(data);
   res.writeHead(status, {
@@ -150,8 +154,19 @@ async function serveStatic(req, res, pathname) {
   try {
     const data = await fs.readFile(absPath);
     const ext = path.extname(absPath).toLowerCase();
+    let cacheControl = 'public, max-age=0, must-revalidate';
+    if (normalized.startsWith('public/images/') || normalized.startsWith('public/logos/') || normalized === 'public/profile.webp') {
+      cacheControl = 'public, max-age=31536000, immutable';
+    } else if (normalized === 'styles.css' || normalized === 'script.js') {
+      cacheControl = urlHasVersion(req.url)
+        ? 'public, max-age=31536000, immutable'
+        : 'public, max-age=3600, must-revalidate';
+    } else if (normalized.startsWith('public/certificates/') || normalized.startsWith('public/papers/')) {
+      cacheControl = 'public, max-age=2592000, must-revalidate';
+    }
     res.writeHead(200, {
       'Content-Type': MIME_TYPES[ext] || 'application/octet-stream',
+      'Cache-Control': cacheControl,
       'X-Content-Type-Options': 'nosniff',
       'X-Frame-Options': 'SAMEORIGIN',
       'Referrer-Policy': 'strict-origin-when-cross-origin',
