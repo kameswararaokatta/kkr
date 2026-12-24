@@ -1,0 +1,17 @@
+# Secrets & local env (never upload)
+.env
+.env.*
+
+# Local dev server & unused Vite scaffold
+server.js
+src/
+dist/
+vite.config.ts
+tsconfig.json
+tsconfig.*.json
+*.tsbuildinfo
+
+# Logs, dependencies & VCS
+node_modules/
+*.log
+.git/

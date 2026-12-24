@@ -1,0 +1,17 @@
+# Dependencies
+node_modules/
+
+# Environment variables & secrets (NEVER commit!)
+.env
+.env.local
+.env.*.local
+
+# Build output & deployment metadata
+dist/
+.vercel/
+*.tsbuildinfo
+
+# Logs & OS files
+*.log
+.DS_Store
+Thumbs.db
