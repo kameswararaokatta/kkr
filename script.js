@@ -776,7 +776,7 @@
         if (res.ok && data.ok) {
           succeeded = true;
           const baseMessage =
-            data.message || 'Message sent! A confirmation thank-you email has been sent to your inbox.';
+            data.message || 'Message sent!';
           form.reset();
           formLoadedAt = Date.now();
           setStatus(baseMessage, 'success');

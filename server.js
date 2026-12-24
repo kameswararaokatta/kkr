@@ -114,9 +114,7 @@ async function handleContactPost(req, res) {
     return sendJson(res, 200, {
       ok: true,
       autoReplySent: result.autoReplySent,
-      message: result.autoReplySent
-        ? 'Message sent! A confirmation thank-you email has been sent to your inbox.'
-        : 'Message sent! I received your note, though the automatic reply could not be delivered.',
+      message: 'Message sent!',
     });
   } catch (err) {
     console.error('[contact-error]', err instanceof Error ? err.message : err);

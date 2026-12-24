@@ -48,9 +48,7 @@ export default async function handler(req, res) {
     return res.status(200).json({
       ok: true,
       autoReplySent: result.autoReplySent,
-      message: result.autoReplySent
-        ? 'Message sent! A confirmation thank-you email has been sent to your inbox.'
-        : 'Message sent! I received your note, though the automatic reply could not be delivered.',
+      message: 'Message sent!',
     });
   } catch (err) {
     console.error('[api/contact-error]', err instanceof Error ? err.message : err);
