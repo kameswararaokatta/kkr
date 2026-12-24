@@ -1,5 +1,4 @@
 User-agent: *
 Allow: /
 
-# After Vercel deployment, uncomment and replace with your live production URL:
-# Sitemap: https://<your-production-domain>/sitemap.xml
+Sitemap: https://kkr-cyan.vercel.app/sitemap.xml

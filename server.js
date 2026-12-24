@@ -34,7 +34,14 @@ const MIME_TYPES = {
 };
 
 // Explicitly allowed static files / folders (NEVER expose .env, server.js, lib/, api/, package.json)
-const ALLOWED_ROOT_FILES = new Set(['index.html', 'styles.css', 'script.js', 'robots.txt', 'sitemap.xml']);
+const ALLOWED_ROOT_FILES = new Set([
+  'index.html',
+  'styles.css',
+  'script.js',
+  'robots.txt',
+  'sitemap.xml',
+  'google74b1a92694de19b7.html',
+]);
 const ALLOWED_PREFIXES = ['public/'];
 
 function urlHasVersion(rawUrl) {
@@ -129,6 +136,7 @@ async function handleContactPost(req, res) {
 async function serveStatic(req, res, pathname) {
   let relPath = decodeURIComponent(pathname).replace(/^\/+/, '');
   if (relPath === '') relPath = 'index.html';
+  if (relPath === 'favicon.ico') relPath = 'public/favicon.ico';
 
   // Normalize and prevent directory traversal
   const normalized = path.posix.normalize(relPath).replace(/^(\.\.(\/|\\|$))+/, '');
@@ -153,7 +161,13 @@ async function serveStatic(req, res, pathname) {
     const data = await fs.readFile(absPath);
     const ext = path.extname(absPath).toLowerCase();
     let cacheControl = 'public, max-age=0, must-revalidate';
-    if (normalized.startsWith('public/images/') || normalized.startsWith('public/logos/') || normalized === 'public/profile.webp') {
+    if (
+      normalized.startsWith('public/images/') ||
+      normalized.startsWith('public/logos/') ||
+      normalized === 'public/profile.webp' ||
+      normalized.startsWith('public/favicon') ||
+      normalized === 'public/apple-touch-icon.png'
+    ) {
       cacheControl = 'public, max-age=31536000, immutable';
     } else if (normalized === 'styles.css' || normalized === 'script.js') {
       cacheControl = urlHasVersion(req.url)

@@ -1,11 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!--
-  Replace https://REPLACE_WITH_PRODUCTION_DOMAIN/ with your live Vercel or custom domain
-  after deployment, then uncomment the Sitemap line in robots.txt.
--->
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
-    <loc>https://REPLACE_WITH_PRODUCTION_DOMAIN/</loc>
+    <loc>https://kkr-cyan.vercel.app/</loc>
+    <lastmod>2026-12-24</lastmod>
     <changefreq>monthly</changefreq>
     <priority>1.0</priority>
   </url>

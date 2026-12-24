@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 192 192" width="192" height="192">
+  <defs>
+    <clipPath id="r">
+      <rect width="192" height="192" rx="26"/>
+    </clipPath>
+  </defs>
+  <g clip-path="url(#r)">
+    <rect width="192" height="192" fill="#801936"/>
+    <rect x="0" y="168" width="192" height="24" fill="#540d25"/>
+    <rect x="0" y="162" width="192" height="6" fill="#d8a169"/>
+    <text x="96" y="109" text-anchor="middle" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="70" font-weight="800" letter-spacing="2" fill="#ffffff">KKR</text>
+  </g>
+</svg>
